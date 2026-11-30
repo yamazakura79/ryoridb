@@ -269,6 +269,7 @@ if (empty($steps)) {
 </style>
 </head>
 <body>
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/nav.php'; ?>
   <div class="top-nav">
     <a href="recipe.php?id=<?= $recipeId ?>">← Back to Recipe</a>
     <a href="recipes.php">All Recipes</a>

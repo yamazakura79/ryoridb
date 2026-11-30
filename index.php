@@ -1,6 +1,4 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/nav.php';
-
 $hidden = ['index.php', 'db.php'];
 $files = array_filter(glob('*.php') ?: [], function ($f) use ($hidden) {
     $base = basename($f);
@@ -28,6 +26,7 @@ function get_meta(string $file): array {
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <?php require_once $_SERVER['DOCUMENT_ROOT'] . '/nav.php'; ?>
     <main class="container">
         <h1><?= htmlspecialchars(basename(__DIR__)) ?></h1>
         <div class="card-grid">

@@ -217,6 +217,7 @@ if (empty($formSteps)) {
 </style>
 </head>
 <body>
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/nav.php'; ?>
   <p><a href="recipes.php">← All Recipes</a></p>
   <h1>Add New Recipe</h1>
 

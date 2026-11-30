@@ -104,6 +104,7 @@ function fmtNum(float $val, int $decimals = 1): string
 </style>
 </head>
 <body>
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/nav.php'; ?>
   <div class="top-nav">
     <a href="recipes.php">← All Recipes</a>
     <a href="recipe_edit.php?id=<?= (int)$recipeId ?>">Edit Recipe</a>

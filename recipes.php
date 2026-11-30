@@ -76,6 +76,7 @@ function format_decimal(string|float $val): string {
 </style>
 </head>
 <body>
+<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/nav.php'; ?>
   <header>
     <h1>ryoridb</h1>
     <span class="subtitle"><?= count($recipes) ?> recipe<?= count($recipes) === 1 ? '' : 's' ?></span>
