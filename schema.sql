@@ -1,9 +1,9 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19-12.3.2-MariaDB, for Android (aarch64)
+-- MariaDB dump 10.19  Distrib 10.11.14-MariaDB, for debian-linux-gnu (x86_64)
 --
--- Host: localhost    Database: ryoridb
+-- Host: 127.0.0.1    Database: ryoridb
 -- ------------------------------------------------------
--- Server version	12.3.2-MariaDB
+-- Server version	10.11.14-MariaDB-0ubuntu0.24.04.1
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -14,7 +14,7 @@
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
 -- Table structure for table `recipe_ingredients`
@@ -92,12 +92,51 @@ CREATE TABLE `units` (
   `round_increment` decimal(6,3) NOT NULL DEFAULT 0.250,
   PRIMARY KEY (`unit_id`),
   UNIQUE KEY `metric_code` (`metric_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping routines for database 'ryoridb'
+-- Temporary table structure for view `v_recipe_ingredients_base`
 --
+
+DROP TABLE IF EXISTS `v_recipe_ingredients_base`;
+/*!50001 DROP VIEW IF EXISTS `v_recipe_ingredients_base`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `v_recipe_ingredients_base` AS SELECT
+ 1 AS `item_id`,
+  1 AS `recipe_id`,
+  1 AS `recipe_title`,
+  1 AS `base_servings`,
+  1 AS `sort_order`,
+  1 AS `ingredient_name`,
+  1 AS `metric_qty`,
+  1 AS `metric_per_serving`,
+  1 AS `metric_display`,
+  1 AS `metric_code`,
+  1 AS `us_code`,
+  1 AS `to_us_factor`,
+  1 AS `round_increment`,
+  1 AS `prep_note` */;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Final view structure for view `v_recipe_ingredients_base`
+--
+
+/*!50001 DROP VIEW IF EXISTS `v_recipe_ingredients_base`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`root`@`localhost` SQL SECURITY INVOKER */
+/*!50001 VIEW `v_recipe_ingredients_base` AS select `ri`.`item_id` AS `item_id`,`ri`.`recipe_id` AS `recipe_id`,`r`.`title` AS `recipe_title`,`r`.`base_servings` AS `base_servings`,`ri`.`sort_order` AS `sort_order`,`ri`.`ingredient_name` AS `ingredient_name`,`ri`.`metric_qty` AS `metric_qty`,`ri`.`metric_qty` / `r`.`base_servings` AS `metric_per_serving`,`ri`.`metric_display` AS `metric_display`,`u`.`metric_code` AS `metric_code`,`u`.`us_code` AS `us_code`,`u`.`to_us_factor` AS `to_us_factor`,`u`.`round_increment` AS `round_increment`,`ri`.`prep_note` AS `prep_note` from ((`recipe_ingredients` `ri` join `recipes` `r` on(`r`.`recipe_id` = `ri`.`recipe_id`)) left join `units` `u` on(`u`.`unit_id` = `ri`.`unit_id`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -106,6 +145,6 @@ CREATE TABLE `units` (
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-26 12:14:40
+-- Dump completed

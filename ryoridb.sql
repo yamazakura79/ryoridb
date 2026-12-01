@@ -1,0 +1,282 @@
+/*M!999999\- enable the sandbox mode */ 
+-- MariaDB dump 10.19  Distrib 10.11.14-MariaDB, for debian-linux-gnu (x86_64)
+--
+-- Host: 127.0.0.1    Database: ryoridb
+-- ------------------------------------------------------
+-- Server version	10.11.14-MariaDB-0ubuntu0.24.04.1
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `recipe_ingredients`
+--
+
+DROP TABLE IF EXISTS `recipe_ingredients`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `recipe_ingredients` (
+  `item_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `recipe_id` int(10) unsigned NOT NULL,
+  `sort_order` smallint(5) unsigned NOT NULL DEFAULT 1,
+  `ingredient_name` varchar(160) NOT NULL,
+  `metric_qty` decimal(10,3) NOT NULL,
+  `metric_display` varchar(16) NOT NULL,
+  `unit_id` tinyint(3) unsigned DEFAULT NULL,
+  `prep_note` varchar(160) DEFAULT NULL,
+  PRIMARY KEY (`item_id`),
+  KEY `fk_ri_recipe` (`recipe_id`),
+  KEY `fk_ri_unit` (`unit_id`),
+  CONSTRAINT `fk_ri_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_ri_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`unit_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=88 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `recipe_ingredients`
+--
+
+LOCK TABLES `recipe_ingredients` WRITE;
+/*!40000 ALTER TABLE `recipe_ingredients` DISABLE KEYS */;
+INSERT INTO `recipe_ingredients` VALUES
+(1,1,1,'Napa cabbage',300.000,'g',1,'finely minced, salted, and squeezed dry'),
+(2,1,2,'Ground pork',250.000,'g',1,'80/20 lean-to-fat ratio'),
+(3,1,3,'Garlic chives (nira)',40.000,'g',1,'finely chopped'),
+(4,1,4,'Fresh ginger',2.500,'cm',5,'peeled and finely grated'),
+(5,1,5,'Garlic',2.000,'cloves',NULL,'minced'),
+(6,1,6,'Soy sauce',15.000,'mL',4,NULL),
+(7,1,7,'Toasted sesame oil',10.000,'mL',3,NULL),
+(8,1,8,'Shaoxing wine or sake',15.000,'mL',4,NULL),
+(9,1,9,'Kosher salt',2.500,'mL',3,'for drawing water from cabbage'),
+(10,1,10,'Gyoza wrappers',32.000,'wrappers',NULL,'round, ~9 cm diameter'),
+(11,1,11,'Water (for steaming)',120.000,'mL',2,'added after searing bottoms'),
+(47,2,1,'Boneless beef chuck',1814.369,'g',1,'diced'),
+(48,2,2,'Salt pork',453.592,'g',1,NULL),
+(49,2,3,'Kosher salt',2.464,'mL',3,NULL),
+(50,2,4,'Ground black pepper',2.464,'mL',3,NULL),
+(51,2,5,'Unsalted butter',29.574,'mL',4,NULL),
+(52,2,6,'Unflavored powder gelatin',24.645,'mL',3,NULL),
+(53,2,7,'Beef broth',946.353,'mL',2,NULL),
+(54,2,8,'onions',2.000,'',NULL,'Cut into eighths'),
+(55,2,9,'carrots',4.000,'',NULL,'peeled and roughly chopped'),
+(56,2,10,'celery',2.000,'',NULL,'Roughly chopped'),
+(57,2,11,'Tomato paste',14.787,'mL',4,NULL),
+(58,2,12,'All purpose flour',78.863,'mL',2,NULL),
+(59,2,13,'Bay leaves',2.000,'',NULL,NULL),
+(60,2,14,'Black peppercorns',2.464,'mL',3,NULL),
+(61,2,15,'parsley',10.000,'sprigs',NULL,'fresh'),
+(62,2,16,'thyme',6.000,'sprigs',NULL,'fresh'),
+(63,2,17,'rosemary',2.000,'sprigs',NULL,'fresh'),
+(64,2,18,'Burgundy wine',750.000,'mL',NULL,NULL),
+(65,2,19,'water',354.882,'mL',2,'boiling, optional'),
+(66,3,1,'Hair of dog',709.765,'mL',2,NULL),
+(67,3,2,'Eye of newt',15141.647,'mL',2,NULL),
+(68,4,1,'nerds',141.748,'g',1,NULL),
+(69,4,2,'Jucie of an orange',3785.412,'mL',2,NULL),
+(70,4,3,'Polonium',2000.000,'g',1,NULL),
+(71,4,4,'Francium',10000.000,'g',1,NULL),
+(72,4,5,'Left wing of bat',5.000,'',NULL,'Pickled for 3000 years'),
+(73,4,6,'Right wing of robin',10.000,'',NULL,NULL),
+(81,5,1,'Elbow macaroni',946.353,'mL',2,'Uncooked'),
+(82,5,2,'Mayonnaise',236.588,'mL',2,NULL),
+(83,5,3,'Distilled white vinegar',59.147,'mL',2,NULL),
+(84,5,4,'Yellow. Mustard',36.967,'mL',4,'Prepared'),
+(85,5,5,'Salt',7.393,'mL',3,NULL),
+(86,5,6,'Ground black pepper',2.464,'mL',3,NULL),
+(87,5,7,'Onion',1.000,'',NULL,'Large, chopped');
+/*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `recipe_steps`
+--
+
+DROP TABLE IF EXISTS `recipe_steps`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `recipe_steps` (
+  `step_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `recipe_id` int(10) unsigned NOT NULL,
+  `step_number` smallint(5) unsigned NOT NULL,
+  `instruction` text NOT NULL,
+  PRIMARY KEY (`step_id`),
+  UNIQUE KEY `uq_recipe_step` (`recipe_id`,`step_number`),
+  CONSTRAINT `fk_rs_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `recipe_steps`
+--
+
+LOCK TABLES `recipe_steps` WRITE;
+/*!40000 ALTER TABLE `recipe_steps` DISABLE KEYS */;
+INSERT INTO `recipe_steps` VALUES
+(1,1,1,'Toss minced Napa cabbage with kosher salt in a bowl, let rest 10 minutes, then wring tightly in a clean towel until dry.'),
+(2,1,2,'Knead ground pork with soy sauce, sesame oil, sake, grated ginger, and minced garlic until tacky, then fold in the squeezed cabbage and garlic chives.'),
+(3,1,3,'Place ~12–15 g of filling in the center of each wrapper, moisten the top rim with water, and pleat into crescent dumplings.'),
+(4,1,4,'Sear flat-side down in an oiled skillet over medium-high heat for 2 minutes until golden brown.'),
+(5,1,5,'Pour 120 mL water into the pan, cover immediately with a tight lid, and steam for 5 minutes until water evaporates and wrappers turn translucent.'),
+(6,1,6,'Uncover and cook 1 more minute so the bottoms re-crisp before serving.'),
+(41,2,1,'Trim any excess fat from the beef chuck, reserve the trimmings for later use. Chop the beef into 2 inch chunks and slice the salt pork into 1 inch strips.'),
+(42,2,2,'Sprinkle the beef with salt and pepper. Allow the beef to sit at room temperature for 30 minutes.'),
+(43,2,3,'Place the beef scraps, salt pork, and butter into a roasting pan. Roast for 20 minutes at 500°F, or until the fat is rendered and the meat has browned.'),
+(44,2,4,'Meanwhile, sprinkle the gelatin over the beef broth and allow to sit for about 6 minutes until the gelatin has completely hydrated.'),
+(45,2,5,'Once browned, remove the beef scraps and salt pork from the roasting pan. Transfer the roasting pan with the rendered fat to the stovetop.'),
+(46,2,6,'Add the onions, carrots, and celery to the roasting pan and saute over medium-high heat until the vegetables are lightly browned.'),
+(47,2,7,'Add the tomato paste to the roasted pan and stir to combine. Cook for 3 minutes.'),
+(48,2,8,'Sprinkle the flour over the vegetables and residual fat. Mix everything together until a homogenous paste develops coating the vegetables.'),
+(49,2,9,'Slowly add the gelatin/broth mixture to the pan, stirring constantly.'),
+(50,2,10,'Add the bay leaves, peppercorns, parsley, thyme, and rosemary.'),
+(51,2,11,'Add the wine and stir until homogenous.'),
+(52,2,12,'Neatly place the chunks of beef in an even layer on top of the vegetables. Make sure the beef isn’t entirely submerged in the braising liquid.'),
+(53,2,13,'Return the roasting pan to the oven and cook at 325°F for 3 hours. After 90 minutes, flip the pieces of beef and add water if the beef becomes less than half-way submerged.'),
+(54,2,14,'Once the beef is tender, remove the roasting pan from the oven. Reserve the pieces of beef in a separate bowl and strain the remaining sauce.'),
+(55,2,15,'Refrigerate the beef and sauce for at least 1 hour.'),
+(56,2,16,'Once chilled, remove the solidified layer of fat from the sauce and cut the beef chunks into smaller cubes, about 1/2 inch in size.'),
+(57,2,17,'Over medium-high heat, reduce the sauce until it becomes a thick, gravy-like consistency, about 20 minutes. Allow to cool to room temperature.'),
+(58,2,18,'Spread the beef into an even layer on the freeze-dryer trays. Pour the sauce onto a separate tray.'),
+(59,2,19,'Freeze dry the beef and sauce for 24 hours.'),
+(60,2,20,'Once completely dry, remove the beef and sauce from the freeze-dryer.'),
+(61,2,21,'Break up the sauce into manageable chunks and grind in a food processor until it becomes a fine powder.'),
+(62,2,22,'Toss the beef cubes in the sauce powder and serve in your bowl of choice.'),
+(63,2,23,'Optional: rehydrate your Babish Bachelor Chow by pouring hot water over top. Allow to sit for 5 minutes before consuming.'),
+(64,3,1,'Take hair of dog and throw it in the trash'),
+(65,3,2,'Repeat last step with eye of newt'),
+(66,3,3,'Open up your Door Dash app and order REAL FOOD FOR THE LOVE OF GOD'),
+(67,4,1,'Take everything but the Polonium and Francium and the rest out'),
+(68,4,2,'Evacuate your house immediately'),
+(69,4,3,'Call authorities and tell them you have 2 kg of Polonium and 10 kg of Francium and are going to use them as dirty bombs if they don\'t get that cute barista you see every morning at the coffee shack, to call you'),
+(70,4,4,'Get help, seriously, if you are following these steps, you clearly need help'),
+(72,5,1,'Gather all ingredients');
+/*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `recipes`
+--
+
+DROP TABLE IF EXISTS `recipes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `recipes` (
+  `recipe_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) NOT NULL,
+  `base_servings` decimal(6,2) NOT NULL DEFAULT 1.00,
+  `prep_minutes` smallint(5) unsigned DEFAULT NULL,
+  `cook_minutes` smallint(5) unsigned DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`recipe_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `recipes`
+--
+
+LOCK TABLES `recipes` WRITE;
+/*!40000 ALTER TABLE `recipes` DISABLE KEYS */;
+INSERT INTO `recipes` VALUES
+(1,'Pan-Fried Pork & Cabbage Gyoza (焼き餃子)',4.00,35,15,'Yields ~32 gyoza (8 per serving). Salt cabbage first to draw out moisture so wrappers stay crisp.','2026-11-27 02:21:50'),
+(2,'Bachelor Chow (Futurama)',6.00,20,40,'From \"inspired\" by Futurama so kiss my shiny metal ass','2026-11-27 05:11:09'),
+(3,'Chick chick (ひよこひよこ)',4.00,120,5,NULL,'2026-11-27 06:41:32'),
+(4,'Chicken mango (チキン・マンゴー)',4.00,120,5,'Made by a person from Pakistan now living in Glasgow, Scotland, UK, and he claims this is authentic food from India','2026-11-27 07:39:17'),
+(5,'Classic Macaroni Salad',10.00,20,10,NULL,'2026-11-30 21:47:31');
+/*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `units`
+--
+
+DROP TABLE IF EXISTS `units`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `units` (
+  `unit_id` tinyint(3) unsigned NOT NULL AUTO_INCREMENT,
+  `metric_code` varchar(16) NOT NULL,
+  `us_code` varchar(16) NOT NULL,
+  `to_us_factor` decimal(12,6) NOT NULL,
+  `round_increment` decimal(6,3) NOT NULL DEFAULT 0.250,
+  PRIMARY KEY (`unit_id`),
+  UNIQUE KEY `metric_code` (`metric_code`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `units`
+--
+
+LOCK TABLES `units` WRITE;
+/*!40000 ALTER TABLE `units` DISABLE KEYS */;
+INSERT INTO `units` VALUES
+(1,'g_weight','oz',0.035274,0.250),
+(2,'ml_liquid','cup',0.004227,0.250),
+(3,'ml_small','tsp',0.202884,0.250),
+(4,'ml_med','tbsp',0.067628,0.500),
+(5,'cm_length','in',0.393701,0.250);
+/*!40000 ALTER TABLE `units` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Temporary table structure for view `v_recipe_ingredients_base`
+--
+
+DROP TABLE IF EXISTS `v_recipe_ingredients_base`;
+/*!50001 DROP VIEW IF EXISTS `v_recipe_ingredients_base`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `v_recipe_ingredients_base` AS SELECT
+ 1 AS `item_id`,
+  1 AS `recipe_id`,
+  1 AS `recipe_title`,
+  1 AS `base_servings`,
+  1 AS `sort_order`,
+  1 AS `ingredient_name`,
+  1 AS `metric_qty`,
+  1 AS `metric_per_serving`,
+  1 AS `metric_display`,
+  1 AS `metric_code`,
+  1 AS `us_code`,
+  1 AS `to_us_factor`,
+  1 AS `round_increment`,
+  1 AS `prep_note` */;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Final view structure for view `v_recipe_ingredients_base`
+--
+
+/*!50001 DROP VIEW IF EXISTS `v_recipe_ingredients_base`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_general_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 DEFINER=`root`@`localhost` SQL SECURITY INVOKER */
+/*!50001 VIEW `v_recipe_ingredients_base` AS select `ri`.`item_id` AS `item_id`,`ri`.`recipe_id` AS `recipe_id`,`r`.`title` AS `recipe_title`,`r`.`base_servings` AS `base_servings`,`ri`.`sort_order` AS `sort_order`,`ri`.`ingredient_name` AS `ingredient_name`,`ri`.`metric_qty` AS `metric_qty`,`ri`.`metric_qty` / `r`.`base_servings` AS `metric_per_serving`,`ri`.`metric_display` AS `metric_display`,`u`.`metric_code` AS `metric_code`,`u`.`us_code` AS `us_code`,`u`.`to_us_factor` AS `to_us_factor`,`u`.`round_increment` AS `round_increment`,`ri`.`prep_note` AS `prep_note` from ((`recipe_ingredients` `ri` join `recipes` `r` on(`r`.`recipe_id` = `ri`.`recipe_id`)) left join `units` `u` on(`u`.`unit_id` = `ri`.`unit_id`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed
