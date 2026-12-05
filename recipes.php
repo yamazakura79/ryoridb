@@ -1,7 +1,44 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/db.php';
-;
+require_once __DIR__ . '/_units.php';
+
+$convertMsg = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'convert_dry_ml') {
+    $mlRows = $pdo->query("
+        SELECT item_id, ingredient_name, metric_qty
+        FROM recipe_ingredients
+        WHERE LOWER(TRIM(metric_display)) = 'ml'
+    ")->fetchAll(PDO::FETCH_ASSOC);
+
+    $upd = $pdo->prepare("UPDATE recipe_ingredients SET metric_qty = :qty, metric_display = 'g' WHERE item_id = :id");
+    $converted = 0;
+    $pdo->beginTransaction();
+    try {
+        foreach ($mlRows as $row) {
+            $density = ryoridb_dry_density((string)$row['ingredient_name'], false);
+            if ($density !== null) {
+                $newG = round(((float)$row['metric_qty']) * $density, 3);
+                $upd->execute([':qty' => $newG, ':id' => (int)$row['item_id']]);
+                $converted++;
+            }
+        }
+        $pdo->commit();
+        $convertMsg = "Converted {$converted} dry-good ingredient" . ($converted === 1 ? '' : 's') . " from mL to g (original US volume furigana preserved).";
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        $convertMsg = 'Conversion failed: ' . $e->getMessage();
+    }
+}
+
+$pendingDryCount = 0;
+foreach ($pdo->query("SELECT ingredient_name FROM recipe_ingredients WHERE LOWER(TRIM(metric_display)) = 'ml'") as $row) {
+    if (ryoridb_dry_density((string)$row['ingredient_name'], false) !== null) {
+        $pendingDryCount++;
+    }
+}
 
 $q = trim($_GET['q'] ?? '');
 
@@ -89,6 +126,21 @@ function format_decimal(string|float $val): string {
       <a class="btn-clear" href="recipes.php">Clear</a>
     <?php endif; ?>
   </form>
+
+  <?php if ($convertMsg !== ''): ?>
+    <div style="background:#1c2520;border:1px solid #4ade80;color:#bbf7d0;padding:0.65rem 0.9rem;border-radius:8px;margin-bottom:1rem;font-size:0.9rem;">
+      <?= htmlspecialchars($convertMsg) ?>
+    </div>
+  <?php endif; ?>
+
+  <?php if ($pendingDryCount > 0): ?>
+    <form method="post" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:0.65rem 0.95rem;margin-bottom:1rem;">
+      <span style="font-size:0.88rem;color:var(--muted);">
+        Found <strong style="color:var(--text);"><?= $pendingDryCount ?></strong> dry ingredient<?= $pendingDryCount === 1 ? '' : 's' ?> still stored in <code>mL</code>.
+      </span>
+      <button type="submit" name="action" value="convert_dry_ml" style="font-size:0.82rem;padding:0.4rem 0.75rem;">Convert Dry mL &rarr; g</button>
+    </form>
+  <?php endif; ?>
 
   <?php if (empty($recipes)): ?>
     <p class="subtitle">No matching recipes found.</p>

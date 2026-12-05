@@ -1,48 +1,10 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/_units.php';
 
 $units = $pdo->query("SELECT unit_id, metric_code, us_code FROM units ORDER BY unit_id ASC")->fetchAll();
 $error = '';
-
-$usToMetric = [
-    'lb'          => ['factor' => 453.59237, 'display' => 'g',  'unit_id' => 1],
-    'lbs'         => ['factor' => 453.59237, 'display' => 'g',  'unit_id' => 1],
-    'pound'       => ['factor' => 453.59237, 'display' => 'g',  'unit_id' => 1],
-    'pounds'      => ['factor' => 453.59237, 'display' => 'g',  'unit_id' => 1],
-    'oz'          => ['factor' => 28.34952,  'display' => 'g',  'unit_id' => 1],
-    'ounce'       => ['factor' => 28.34952,  'display' => 'g',  'unit_id' => 1],
-    'ounces'      => ['factor' => 28.34952,  'display' => 'g',  'unit_id' => 1],
-    'cup'         => ['factor' => 236.58824, 'display' => 'mL', 'unit_id' => 2],
-    'cups'        => ['factor' => 236.58824, 'display' => 'mL', 'unit_id' => 2],
-    'c'           => ['factor' => 236.58824, 'display' => 'mL', 'unit_id' => 2],
-    'floz'        => ['factor' => 29.57353,  'display' => 'mL', 'unit_id' => 2],
-    'fluidounce'  => ['factor' => 29.57353,  'display' => 'mL', 'unit_id' => 2],
-    'fluidounces' => ['factor' => 29.57353,  'display' => 'mL', 'unit_id' => 2],
-    'pt'          => ['factor' => 473.17647, 'display' => 'mL', 'unit_id' => 2],
-    'pint'        => ['factor' => 473.17647, 'display' => 'mL', 'unit_id' => 2],
-    'pints'       => ['factor' => 473.17647, 'display' => 'mL', 'unit_id' => 2],
-    'qt'          => ['factor' => 946.35295, 'display' => 'mL', 'unit_id' => 2],
-    'quart'       => ['factor' => 946.35295, 'display' => 'mL', 'unit_id' => 2],
-    'quarts'      => ['factor' => 946.35295, 'display' => 'mL', 'unit_id' => 2],
-    'gal'         => ['factor' => 3785.41178,'display' => 'mL', 'unit_id' => 2],
-    'gallon'      => ['factor' => 3785.41178,'display' => 'mL', 'unit_id' => 2],
-    'gallons'     => ['factor' => 3785.41178,'display' => 'mL', 'unit_id' => 2],
-    'tsp'         => ['factor' => 4.92892,   'display' => 'mL', 'unit_id' => 3],
-    'teaspoon'    => ['factor' => 4.92892,   'display' => 'mL', 'unit_id' => 3],
-    'teaspoons'   => ['factor' => 4.92892,   'display' => 'mL', 'unit_id' => 3],
-    'tbsp'        => ['factor' => 14.78676,  'display' => 'mL', 'unit_id' => 4],
-    'tablespoon'  => ['factor' => 14.78676,  'display' => 'mL', 'unit_id' => 4],
-    'tablespoons' => ['factor' => 14.78676,  'display' => 'mL', 'unit_id' => 4],
-    'in'          => ['factor' => 2.54,      'display' => 'cm', 'unit_id' => 5],
-    'inch'        => ['factor' => 2.54,      'display' => 'cm', 'unit_id' => 5],
-    'inches'      => ['factor' => 2.54,      'display' => 'cm', 'unit_id' => 5],
-];
-
-$metricScale = [
-    'kg' => ['factor' => 1000.0, 'display' => 'g',  'default_unit_id' => 1],
-    'l'  => ['factor' => 1000.0, 'display' => 'mL', 'default_unit_id' => 2],
-];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title        = trim($_POST['title'] ?? '');
@@ -54,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ingNames    = $_POST['ing_name'] ?? [];
     $ingQtys     = $_POST['ing_qty'] ?? [];
     $ingDisplays = $_POST['ing_display'] ?? [];
+    $ingModes    = $_POST['ing_mode'] ?? [];
     $ingUnits    = $_POST['ing_unit'] ?? [];
     $ingNotes    = $_POST['ing_note'] ?? [];
     $stepsRaw    = $_POST['steps'] ?? [];
@@ -95,23 +58,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     continue;
                 }
                 $display = trim((string)($ingDisplays[$i] ?? ''));
+                $modeVal = (string)($ingModes[$i] ?? 'auto');
                 $unitVal = ($ingUnits[$i] ?? '') !== '' ? (int)$ingUnits[$i] : null;
                 $noteVal = trim((string)($ingNotes[$i] ?? '')) ?: null;
 
-                $key = strtolower(rtrim(str_replace(' ', '', $display), '.'));
-                if (isset($usToMetric[$key])) {
-                    $qty     = round($qty * $usToMetric[$key]['factor'], 3);
-                    $display = $usToMetric[$key]['display'];
-                    if ($unitVal === null) {
-                        $unitVal = $usToMetric[$key]['unit_id'];
-                    }
-                } elseif (isset($metricScale[$key])) {
-                    $qty     = round($qty * $metricScale[$key]['factor'], 3);
-                    $display = $metricScale[$key]['display'];
-                    if ($unitVal === null) {
-                        $unitVal = $metricScale[$key]['default_unit_id'];
-                    }
-                }
+                $conv    = ryoridb_convert_ingredient($name, $qty, $display, $unitVal, $modeVal);
+                $qty     = $conv['qty'];
+                $display = $conv['display'];
+                $unitVal = $conv['unit_id'];
 
                 $stmtIng->execute([
                     ':recipe_id'       => $newRecipeId,
@@ -167,13 +121,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $error !== '') {
             'ingredient_name' => (string)$name,
             'metric_qty'      => (string)($_POST['ing_qty'][$i] ?? ''),
             'metric_display'  => (string)($_POST['ing_display'][$i] ?? ''),
+            'mode'            => (string)($_POST['ing_mode'][$i] ?? 'auto'),
             'unit_id'         => (string)($_POST['ing_unit'][$i] ?? ''),
             'prep_note'       => (string)($_POST['ing_note'][$i] ?? ''),
         ];
     }
 }
 if (empty($formIngredients)) {
-    $formIngredients = [['ingredient_name' => '', 'metric_qty' => '', 'metric_display' => '', 'unit_id' => '', 'prep_note' => '']];
+    $formIngredients = [['ingredient_name' => '', 'metric_qty' => '', 'metric_display' => '', 'mode' => 'auto', 'unit_id' => '', 'prep_note' => '']];
 }
 
 $formSteps = [];
@@ -201,11 +156,11 @@ if (empty($formSteps)) {
     --border: #2e2c3d;
     --danger: #ff6b8b;
   }
-  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; padding: 1.5rem; max-width: 880px; margin: auto; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; padding: 1.5rem; max-width: 980px; margin: auto; }
   a { color: var(--accent); text-decoration: none; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
   .grid-meta { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
-  .ing-row { display: grid; grid-template-columns: 2fr 0.8fr 0.9fr 1.3fr 1.6fr auto; gap: 0.5rem; margin-bottom: 0.5rem; align-items: center; }
+  .ing-row { display: grid; grid-template-columns: 2fr 0.75fr 0.85fr 0.85fr 1.25fr 1.45fr auto; gap: 0.45rem; margin-bottom: 0.5rem; align-items: center; }
   .step-row { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; align-items: flex-start; }
   label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.25rem; }
   input, select, textarea { width: 100%; box-sizing: border-box; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.45rem 0.6rem; font-size: 0.95rem; }
@@ -254,12 +209,19 @@ if (empty($formSteps)) {
 
     <div class="card">
       <h2>Ingredients</h2>
+      <p style="color:var(--muted);font-size:0.82rem;margin:-0.35rem 0 0.75rem;">Tip: Entering <code>cup</code>, <code>tbsp</code>, or <code>tsp</code> automatically converts dry goods (flour, sugar, salt, spices, butter, pasta, rice, etc.) to <strong>g</strong> while keeping US volume furigana.</p>
       <div id="ingredients-list">
         <?php foreach ($formIngredients as $ing): ?>
+          <?php $rowMode = (string)($ing['mode'] ?? 'auto'); ?>
           <div class="ing-row">
             <input type="text" name="ing_name[]" placeholder="Ingredient (e.g., Chicken breast)" value="<?= htmlspecialchars($ing['ingredient_name']) ?>">
             <input type="number" step="0.001" min="0" name="ing_qty[]" placeholder="Qty" value="<?= htmlspecialchars($ing['metric_qty']) ?>">
-            <input type="text" name="ing_display[]" placeholder="Unit (g, mL)" value="<?= htmlspecialchars($ing['metric_display']) ?>">
+            <input type="text" name="ing_display[]" placeholder="Unit (g, cup)" value="<?= htmlspecialchars($ing['metric_display']) ?>">
+            <select name="ing_mode[]" title="Volume conversion mode for cup/tbsp/tsp">
+              <option value="auto" <?= $rowMode === 'auto' ? 'selected' : '' ?>>Auto</option>
+              <option value="dry" <?= $rowMode === 'dry' ? 'selected' : '' ?>>Dry &rarr; g</option>
+              <option value="liquid" <?= $rowMode === 'liquid' ? 'selected' : '' ?>>Liq &rarr; mL</option>
+            </select>
             <select name="ing_unit[]">
               <option value="">No US furigana</option>
               <?php foreach ($units as $u): ?>
@@ -306,7 +268,12 @@ function addIngredient() {
   row.innerHTML = `
     <input type="text" name="ing_name[]" placeholder="Ingredient">
     <input type="number" step="0.001" min="0" name="ing_qty[]" placeholder="Qty">
-    <input type="text" name="ing_display[]" placeholder="Unit (g, mL)">
+    <input type="text" name="ing_display[]" placeholder="Unit (g, cup)">
+    <select name="ing_mode[]" title="Volume conversion mode for cup/tbsp/tsp">
+      <option value="auto" selected>Auto</option>
+      <option value="dry">Dry &rarr; g</option>
+      <option value="liquid">Liq &rarr; mL</option>
+    </select>
     <select name="ing_unit[]">${unitOptions}</select>
     <input type="text" name="ing_note[]" placeholder="Prep note">
     <button type="button" class="btn-remove" onclick="this.parentElement.remove()">✕</button>

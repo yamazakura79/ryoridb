@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/_units.php';
 
 $recipeId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 if ($recipeId <= 0) {
@@ -30,24 +31,21 @@ $stmtItems = $pdo->prepare("
     SELECT
         sort_order,
         ingredient_name,
-        ROUND(metric_per_serving * :servings, 1) AS scaled_metric,
+        (metric_per_serving * :servings) AS scaled_metric_exact,
+        ROUND(metric_per_serving * :servings_r, 1) AS scaled_metric,
         metric_display,
         us_code,
-        CASE
-            WHEN to_us_factor IS NULL THEN NULL
-            ELSE ROUND(
-                ROUND(((metric_per_serving * :servings) * to_us_factor) / round_increment) * round_increment,
-                2
-            )
-        END AS scaled_us,
+        to_us_factor,
+        round_increment,
         prep_note
     FROM v_recipe_ingredients_base
     WHERE recipe_id = :recipe_id
     ORDER BY sort_order ASC
 ");
 $stmtItems->execute([
-    ':servings'  => $servings,
-    ':recipe_id' => $recipeId,
+    ':servings'   => $servings,
+    ':servings_r' => $servings,
+    ':recipe_id'  => $recipeId,
 ]);
 $ingredients = $stmtItems->fetchAll();
 
@@ -144,17 +142,24 @@ function fmtNum(float $val, int $decimals = 1): string
     <ul class="ing-list">
       <?php foreach ($ingredients as $item): ?>
         <?php
+          $metricExact = (float)$item['scaled_metric_exact'];
           $metricNum = (float)$item['scaled_metric'];
           $metricDisp = trim((string)$item['metric_display']);
-          $usNum = $item['scaled_us'] !== null ? (float)$item['scaled_us'] : null;
-          $usCode = trim((string)($item['us_code'] ?? ''));
+          $usFurigana = ryoridb_format_us_furigana(
+              $metricExact,
+              $metricDisp,
+              (string)$item['ingredient_name'],
+              $item['us_code'] !== null ? (string)$item['us_code'] : null,
+              $item['to_us_factor'] !== null ? (float)$item['to_us_factor'] : null,
+              $item['round_increment'] !== null ? (float)$item['round_increment'] : null
+          );
           $prepNote = trim((string)($item['prep_note'] ?? ''));
         ?>
         <li>
           <span class="bullet">•</span>
           <span class="qty-stack">
-            <?php if ($usNum !== null && $usCode !== ''): ?>
-              <span class="furigana"><?= htmlspecialchars(fmtNum($usNum, 2) . ' ' . $usCode) ?></span>
+            <?php if ($usFurigana !== null): ?>
+              <span class="furigana"><?= htmlspecialchars($usFurigana) ?></span>
             <?php endif; ?>
             <span class="metric-main">
               <?= htmlspecialchars(fmtNum($metricNum, 1) . ($metricDisp !== '' ? ' ' . $metricDisp : '')) ?>
