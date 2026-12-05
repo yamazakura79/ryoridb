@@ -37,7 +37,7 @@ CREATE TABLE `recipe_ingredients` (
   KEY `fk_ri_unit` (`unit_id`),
   CONSTRAINT `fk_ri_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_ri_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`unit_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=88 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=174 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -55,23 +55,23 @@ INSERT INTO `recipe_ingredients` VALUES
 (6,1,6,'Soy sauce',15.000,'mL',4,NULL),
 (7,1,7,'Toasted sesame oil',10.000,'mL',3,NULL),
 (8,1,8,'Shaoxing wine or sake',15.000,'mL',4,NULL),
-(9,1,9,'Kosher salt',2.500,'mL',3,'for drawing water from cabbage'),
+(9,1,9,'Kosher salt',1.522,'g',3,'for drawing water from cabbage'),
 (10,1,10,'Gyoza wrappers',32.000,'wrappers',NULL,'round, ~9 cm diameter'),
 (11,1,11,'Water (for steaming)',120.000,'mL',2,'added after searing bottoms'),
 (47,2,1,'Boneless beef chuck',1814.369,'g',1,'diced'),
 (48,2,2,'Salt pork',453.592,'g',1,NULL),
-(49,2,3,'Kosher salt',2.464,'mL',3,NULL),
-(50,2,4,'Ground black pepper',2.464,'mL',3,NULL),
-(51,2,5,'Unsalted butter',29.574,'mL',4,NULL),
-(52,2,6,'Unflavored powder gelatin',24.645,'mL',3,NULL),
+(49,2,3,'Kosher salt',1.500,'g',3,NULL),
+(50,2,4,'Ground black pepper',1.125,'g',3,NULL),
+(51,2,5,'Unsalted butter',28.376,'g',4,NULL),
+(52,2,6,'Unflavored powder gelatin',15.499,'g',3,NULL),
 (53,2,7,'Beef broth',946.353,'mL',2,NULL),
 (54,2,8,'onions',2.000,'',NULL,'Cut into eighths'),
 (55,2,9,'carrots',4.000,'',NULL,'peeled and roughly chopped'),
 (56,2,10,'celery',2.000,'',NULL,'Roughly chopped'),
-(57,2,11,'Tomato paste',14.787,'mL',4,NULL),
-(58,2,12,'All purpose flour',78.863,'mL',2,NULL),
+(57,2,11,'Tomato paste',16.375,'g',4,NULL),
+(58,2,12,'All purpose flour',39.999,'g',2,NULL),
 (59,2,13,'Bay leaves',2.000,'',NULL,NULL),
-(60,2,14,'Black peppercorns',2.464,'mL',3,NULL),
+(60,2,14,'Black peppercorns',1.200,'g',3,NULL),
 (61,2,15,'parsley',10.000,'sprigs',NULL,'fresh'),
 (62,2,16,'thyme',6.000,'sprigs',NULL,'fresh'),
 (63,2,17,'rosemary',2.000,'sprigs',NULL,'fresh'),
@@ -85,13 +85,27 @@ INSERT INTO `recipe_ingredients` VALUES
 (71,4,4,'Francium',10000.000,'g',1,NULL),
 (72,4,5,'Left wing of bat',5.000,'',NULL,'Pickled for 3000 years'),
 (73,4,6,'Right wing of robin',10.000,'',NULL,NULL),
-(81,5,1,'Elbow macaroni',946.353,'mL',2,'Uncooked'),
-(82,5,2,'Mayonnaise',236.588,'mL',2,NULL),
-(83,5,3,'Distilled white vinegar',59.147,'mL',2,NULL),
-(84,5,4,'Yellow. Mustard',36.967,'mL',4,'Prepared'),
-(85,5,5,'Salt',7.393,'mL',3,NULL),
-(86,5,6,'Ground black pepper',2.464,'mL',3,NULL),
-(87,5,7,'Onion',1.000,'',NULL,'Large, chopped');
+(153,6,1,'Roast beef',907.185,'g',1,NULL),
+(154,6,2,'Salt',6.000,'g',3,NULL),
+(155,6,3,'Pepper',1.479,'g',3,NULL),
+(156,6,4,'Parsley',1.000,'g',3,'optional (TS)'),
+(157,6,5,'Garlic powder',3.100,'g',3,NULL),
+(158,6,6,'Worcestershire sauce',4.929,'mL',3,'Add more if you want to (TS)'),
+(159,6,7,'Onion',1.000,'',NULL,'Sliced (or as much you want (TS))'),
+(160,6,8,'Potato',4.000,'',NULL,'Whole or cut in half'),
+(161,6,9,'Carrot',2.000,'',NULL,'Cut into chunks (or use baby carrots equiv. (TS))'),
+(162,5,1,'Elbow macaroni',419.991,'g',2,'Uncooked'),
+(163,5,2,'Mayonnaise',236.588,'mL',2,NULL),
+(164,5,3,'White sugar',133.392,'g',2,NULL),
+(165,5,4,'Distilled white vinegar',59.147,'mL',2,NULL),
+(166,5,5,'Yellow mustard',36.967,'mL',4,'Prepared'),
+(167,5,6,'Salt',8.999,'g',3,NULL),
+(168,5,7,'Ground black pepper',1.125,'g',3,NULL),
+(169,5,8,'Onion',1.000,'',NULL,'Large, chopped'),
+(170,5,9,'Celery',2.000,'',NULL,'Stalks, chopped'),
+(171,5,10,'Green bell pepper',1.000,'',NULL,'Seeded and chopped'),
+(172,5,11,'Carrot',35.488,'g',2,'Grated'),
+(173,5,12,'Pimento peppers',17.744,'g',4,'Chopped, optional (TS)');
 /*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -110,7 +124,7 @@ CREATE TABLE `recipe_steps` (
   PRIMARY KEY (`step_id`),
   UNIQUE KEY `uq_recipe_step` (`recipe_id`,`step_number`),
   CONSTRAINT `fk_rs_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=111 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -156,7 +170,19 @@ INSERT INTO `recipe_steps` VALUES
 (68,4,2,'Evacuate your house immediately'),
 (69,4,3,'Call authorities and tell them you have 2 kg of Polonium and 10 kg of Francium and are going to use them as dirty bombs if they don\'t get that cute barista you see every morning at the coffee shack, to call you'),
 (70,4,4,'Get help, seriously, if you are following these steps, you clearly need help'),
-(72,5,1,'Gather all ingredients');
+(98,6,1,'Place the sliced onion into the bottom of the crock pot.'),
+(99,6,2,'Sprinkle the roast with the seasoning and then place on top of the onions. (I add the seasoning once the roast is in the crock pot on top of the onions (TS))'),
+(100,6,3,'Add the potatoes and vegetables to the crock pot.'),
+(101,6,4,'Set the crock pot to low and cook 8-10 hours or on high 4-5 hours, or until done.'),
+(102,6,5,'Once the roast and vegetables are done, remove the roast and set it aside to rest. (roast will fall apart naturally (TS))'),
+(103,6,6,'Remove the vegetables from the crock pot and place them on a serving platter.'),
+(104,6,7,'Slice or shred the roast and serve with the potatoes and vegetables. (seriously, you don\'t need to slice or shred, the roast does it by itself (TS))'),
+(105,6,8,'Enjoy!'),
+(106,5,1,'Gather all ingredients'),
+(107,5,2,'Bring a large pot of lightly-salted water to a boil.  Cook macaroni pasta in the boiling water, stirring occasionally, until tender yet firm to the bite, about 8 minutes.  Rinse under cold water and drain.'),
+(108,5,3,'Mix mayonnaise, sugar, vinegar, mustard, salt, pepper, and macaroni pasta together in a large bowl.'),
+(109,5,4,'Stir in celery, onion, green pepper, carrot, and pimentos.'),
+(110,5,5,'Refrigerate salad for at least 4 hours before serving, but preferably overnight.');
 /*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -176,7 +202,7 @@ CREATE TABLE `recipes` (
   `notes` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`recipe_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -190,7 +216,8 @@ INSERT INTO `recipes` VALUES
 (2,'Bachelor Chow (Futurama)',6.00,20,40,'From \"inspired\" by Futurama so kiss my shiny metal ass','2026-11-27 05:11:09'),
 (3,'Chick chick (ひよこひよこ)',4.00,120,5,NULL,'2026-11-27 06:41:32'),
 (4,'Chicken mango (チキン・マンゴー)',4.00,120,5,'Made by a person from Pakistan now living in Glasgow, Scotland, UK, and he claims this is authentic food from India','2026-11-27 07:39:17'),
-(5,'Classic Macaroni Salad',10.00,20,10,NULL,'2026-11-30 21:47:31');
+(5,'Classic Macaroni Salad',10.00,20,10,NULL,'2026-11-30 21:47:31'),
+(6,'Easy Crock Pot Roast Beef',4.00,NULL,NULL,NULL,'2026-12-05 06:02:42');
 /*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
 UNLOCK TABLES;
 
