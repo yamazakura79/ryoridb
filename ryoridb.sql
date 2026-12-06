@@ -37,7 +37,7 @@ CREATE TABLE `recipe_ingredients` (
   KEY `fk_ri_unit` (`unit_id`),
   CONSTRAINT `fk_ri_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_ri_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`unit_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=174 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=198 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -105,7 +105,19 @@ INSERT INTO `recipe_ingredients` VALUES
 (170,5,9,'Celery',2.000,'',NULL,'Stalks, chopped'),
 (171,5,10,'Green bell pepper',1.000,'',NULL,'Seeded and chopped'),
 (172,5,11,'Carrot',35.488,'g',2,'Grated'),
-(173,5,12,'Pimento peppers',17.744,'g',4,'Chopped, optional (TS)');
+(173,5,12,'Pimento peppers',17.744,'g',4,'Chopped, optional (TS)'),
+(186,7,1,'Ground beef',453.592,'g',1,'93% lean or higher'),
+(187,7,2,'Taco seasoning mix',1.000,'packet',NULL,NULL),
+(188,7,3,'Onion',1.000,'',NULL,'Small, diced (small?  Whatever lol (TS))'),
+(189,7,4,'Garlic',2.000,'cloves',NULL,'Minced (optional (TS))'),
+(190,7,5,'Red bell pepper',1.000,'',NULL,'Chopped'),
+(191,7,6,'Tomatoes with green chilies',283.495,'g',1,'10 ounce can undrained'),
+(192,7,7,'Salsa',236.588,'mL',2,NULL),
+(193,7,8,'Beef broth',236.588,'mL',2,NULL),
+(194,7,9,'Heavy cream',118.294,'mL',2,NULL),
+(195,7,10,'Pasta shells',226.796,'g',1,'Medium'),
+(196,7,11,'Sharp cheddar cheese',112.995,'g',1,'Shredded (ask Shredder if he can help shred the cheese (TS))'),
+(197,7,12,'Monterey jack cheese',56.497,'g',1,'Shredded');
 /*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -124,7 +136,7 @@ CREATE TABLE `recipe_steps` (
   PRIMARY KEY (`step_id`),
   UNIQUE KEY `uq_recipe_step` (`recipe_id`,`step_number`),
   CONSTRAINT `fk_rs_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=111 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=123 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -182,7 +194,13 @@ INSERT INTO `recipe_steps` VALUES
 (107,5,2,'Bring a large pot of lightly-salted water to a boil.  Cook macaroni pasta in the boiling water, stirring occasionally, until tender yet firm to the bite, about 8 minutes.  Rinse under cold water and drain.'),
 (108,5,3,'Mix mayonnaise, sugar, vinegar, mustard, salt, pepper, and macaroni pasta together in a large bowl.'),
 (109,5,4,'Stir in celery, onion, green pepper, carrot, and pimentos.'),
-(110,5,5,'Refrigerate salad for at least 4 hours before serving, but preferably overnight.');
+(110,5,5,'Refrigerate salad for at least 4 hours before serving, but preferably overnight.'),
+(117,7,1,'Brown the beef over medium-high heat in a large pot or Dutch oven.  Break it into smaller chunks, and drain any excess fat.'),
+(118,7,2,'Add the diced onion and pepper.  Cook for about 5 minutes until softened.  Then, add taco seasoning and garlic and cook for another minute.'),
+(119,7,3,'Pour in the diced tomatoes with chilies, salsa, beef broth, and heavy cream.  Stir the mixture well and bring it to a boil.'),
+(120,7,4,'Add the uncooked pasta shells and stir to submerge them in the liquid.  Reduce the heat to a simmer.  Then, cover and cook for another 12 to 15 minutes, stirring occasionally.'),
+(121,7,5,'Remove the pot from heat and stir in the shredded cheeses until melted.  Season with salt and pepper to taste.'),
+(122,7,6,'Serve the pasta hot, garnished with any desired toppings.  Enjoy!');
 /*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -202,7 +220,7 @@ CREATE TABLE `recipes` (
   `notes` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`recipe_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -217,7 +235,8 @@ INSERT INTO `recipes` VALUES
 (3,'Chick chick (ひよこひよこ)',4.00,120,5,NULL,'2026-11-27 06:41:32'),
 (4,'Chicken mango (チキン・マンゴー)',4.00,120,5,'Made by a person from Pakistan now living in Glasgow, Scotland, UK, and he claims this is authentic food from India','2026-11-27 07:39:17'),
 (5,'Classic Macaroni Salad',10.00,20,10,NULL,'2026-11-30 21:47:31'),
-(6,'Easy Crock Pot Roast Beef',4.00,NULL,NULL,NULL,'2026-12-05 06:02:42');
+(6,'Easy Crock Pot Roast Beef',4.00,NULL,NULL,NULL,'2026-12-05 06:02:42'),
+(7,'Taco Pasta',4.00,5,25,'Sounds interesting - yummy','2026-12-05 17:38:28');
 /*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
 UNLOCK TABLES;
 
