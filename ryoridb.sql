@@ -37,7 +37,7 @@ CREATE TABLE `recipe_ingredients` (
   KEY `fk_ri_unit` (`unit_id`),
   CONSTRAINT `fk_ri_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_ri_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`unit_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=198 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=210 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -117,7 +117,13 @@ INSERT INTO `recipe_ingredients` VALUES
 (194,7,9,'Heavy cream',118.294,'mL',2,NULL),
 (195,7,10,'Pasta shells',226.796,'g',1,'Medium'),
 (196,7,11,'Sharp cheddar cheese',112.995,'g',1,'Shredded (ask Shredder if he can help shred the cheese (TS))'),
-(197,7,12,'Monterey jack cheese',56.497,'g',1,'Shredded');
+(197,7,12,'Monterey jack cheese',56.497,'g',1,'Shredded'),
+(204,8,1,'All-purpose flour',179.996,'g',2,NULL),
+(205,8,2,'Milk',473.176,'mL',2,NULL),
+(206,8,3,'Eggs',2.000,'',NULL,NULL),
+(207,8,4,'Butter',42.564,'g',4,'melted'),
+(208,8,5,'White sugar',12.499,'g',4,NULL),
+(209,8,6,'Vanilla extract',1.000,'',NULL,'Dash');
 /*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -136,7 +142,7 @@ CREATE TABLE `recipe_steps` (
   PRIMARY KEY (`step_id`),
   UNIQUE KEY `uq_recipe_step` (`recipe_id`,`step_number`),
   CONSTRAINT `fk_rs_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=123 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=129 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -200,7 +206,10 @@ INSERT INTO `recipe_steps` VALUES
 (119,7,3,'Pour in the diced tomatoes with chilies, salsa, beef broth, and heavy cream.  Stir the mixture well and bring it to a boil.'),
 (120,7,4,'Add the uncooked pasta shells and stir to submerge them in the liquid.  Reduce the heat to a simmer.  Then, cover and cook for another 12 to 15 minutes, stirring occasionally.'),
 (121,7,5,'Remove the pot from heat and stir in the shredded cheeses until melted.  Season with salt and pepper to taste.'),
-(122,7,6,'Serve the pasta hot, garnished with any desired toppings.  Enjoy!');
+(122,7,6,'Serve the pasta hot, garnished with any desired toppings.  Enjoy!'),
+(126,8,1,'In a large mixing bowl, add 1.5 cups of all-purpose flour.  Gradually stir in 1 cup of milk and 2 eggs, mixing until the ingredients are well combined.  Melt 3 tablespoons of butter and add it to the mixture, along with 1 tablespoon of white sugar, and a dash of vanilla extract.  Stir the ingredients together until the batter is smooth and free of lumps.  Finally, add the second cup of milk to the mixture and gently blend until just incorporated, being careful not to overmix.'),
+(127,8,2,'Place a cast iron crepe pan on the stove and set the heat to medium.  Allow it to preheat for about 5 minutes.  Lightly coat the surface of the pan with cooking spray to prevent the batter from sticking.'),
+(128,8,3,'With the heated and greased pan ready, pour a thin, even layer of crepe batter onto the pan using a ladle or measuring cup.  Immediately tilt the pan in a circular motion to spread the batter evenly over the surface.  Allow the crepe to look for approximately 30 to 60 seconds, or until the edges begin to lift and the bottom has small golden-brown spots.  Using a spatula, carefully flip the crepe and cook for another 30 seconds.  Remove the crepe from the pan, and repeat the process with the remaining batter, ensuring to reapply cooking spray between batches.');
 /*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -220,7 +229,7 @@ CREATE TABLE `recipes` (
   `notes` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`recipe_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -236,7 +245,8 @@ INSERT INTO `recipes` VALUES
 (4,'Chicken mango (チキン・マンゴー)',4.00,120,5,'Made by a person from Pakistan now living in Glasgow, Scotland, UK, and he claims this is authentic food from India','2026-11-27 07:39:17'),
 (5,'Classic Macaroni Salad',10.00,20,10,NULL,'2026-11-30 21:47:31'),
 (6,'Easy Crock Pot Roast Beef',4.00,NULL,NULL,NULL,'2026-12-05 06:02:42'),
-(7,'Taco Pasta',4.00,5,25,'Sounds interesting - yummy','2026-12-05 17:38:28');
+(7,'Taco Pasta',4.00,5,25,'Sounds interesting - yummy','2026-12-05 17:38:28'),
+(8,'Crepes',4.00,NULL,NULL,'Don\'t know how many servings it make or prep time and I\'m sure it\'s a few minutes per crepe for cooking.  Plus the \"title\" of this recipe is \"Melt in Your Mouth Crepes\" but I think that\'s sort of pointless to add the title.','2026-12-08 07:59:01');
 /*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
 UNLOCK TABLES;
 
