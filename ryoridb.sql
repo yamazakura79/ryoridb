@@ -37,7 +37,7 @@ CREATE TABLE `recipe_ingredients` (
   KEY `fk_ri_unit` (`unit_id`),
   CONSTRAINT `fk_ri_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_ri_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`unit_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=210 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=251 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -123,7 +123,42 @@ INSERT INTO `recipe_ingredients` VALUES
 (206,8,3,'Eggs',2.000,'',NULL,NULL),
 (207,8,4,'Butter',42.564,'g',4,'melted'),
 (208,8,5,'White sugar',12.499,'g',4,NULL),
-(209,8,6,'Vanilla extract',1.000,'',NULL,'Dash');
+(209,8,6,'Vanilla extract',1.000,'',NULL,'Dash'),
+(210,9,1,'Ground beef',907.185,'g',1,NULL),
+(211,9,2,'Cauliflower rice',283.495,'g',1,'frozen'),
+(212,9,3,'Tomatoes',793.787,'g',1,'diced'),
+(213,9,4,'carrot',1.000,'',NULL,'Medium, chopped'),
+(214,9,5,'Tomato paste',49.125,'g',4,NULL),
+(215,9,6,'Bay leaf',1.000,'',NULL,NULL),
+(216,9,7,'thyme',1.400,'g',3,'Dried'),
+(217,9,8,'Ground black pepper',1.125,'g',3,NULL),
+(218,9,9,'cabbage',1.000,'',NULL,'Head, small, chopped'),
+(219,9,10,'Yellow onion',0.500,'',NULL,'Diced ( would probably put the whole onion in, more the merrier (TS))'),
+(220,9,11,'Chicken broth',1419.529,'mL',2,NULL),
+(221,9,12,'garlic',4.000,'',NULL,'Cloves, minced (I probably won\'t add this to the recipe (TS))'),
+(222,9,13,'parsley',3.000,'g',4,'dried'),
+(223,9,14,'Smoked paprika',2.300,'g',3,'(Add more to taste (TS))'),
+(224,9,15,'salt',6.000,'g',3,NULL),
+(231,10,1,'Brown sugar',26.625,'g',4,NULL),
+(232,10,2,'Extra virgin olive oil',59.147,'mL',2,NULL),
+(233,10,3,'Soy sauce',59.147,'mL',2,'Add more to taste (TS)'),
+(234,10,4,'Worcestershire sauce',29.574,'mL',4,'Add more to taste (TS)'),
+(235,10,5,'Cloves garlic',3.000,'',NULL,'minced (skip if you want to (TS)'),
+(236,10,6,'Pork chops',4.000,'',NULL,'The recipe calls for bone-in but you don\'t have to (TS)'),
+(237,11,1,'Olive oil',14.787,'mL',4,NULL),
+(238,11,2,'onion',236.588,'mL',2,'Diced, add whole onion if you want (TS)'),
+(239,11,3,'Green bell pepper',1.000,'',NULL,'diced'),
+(240,11,4,'Ground beef',2.000,'ibs',NULL,NULL),
+(241,11,5,'garlic',14.787,'mL',3,'Minced (Not required (TS))'),
+(242,11,6,'Tomato sauce',850.486,'g',1,'2 x 15oz cans'),
+(243,11,7,'Petite diced tomatoes',850.486,'g',1,'2 x 15oz cans'),
+(244,11,8,'Beef broth',709.765,'mL',2,NULL),
+(245,11,9,'Worcestershire sauce',44.360,'mL',4,NULL),
+(246,11,10,'Seasoned salt',12.000,'g',3,NULL),
+(247,11,11,'Italian seasoning',29.574,'mL',4,NULL),
+(248,11,12,'Bay leaves',3.000,'',NULL,NULL),
+(249,11,13,'Macaroni noodles',209.996,'g',2,'Uncooked'),
+(250,11,14,'Chedder cheese',112.995,'g',2,'Shredded (Ask Shredder for help with the shredding of the cheese (TS))');
 /*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -142,7 +177,7 @@ CREATE TABLE `recipe_steps` (
   PRIMARY KEY (`step_id`),
   UNIQUE KEY `uq_recipe_step` (`recipe_id`,`step_number`),
   CONSTRAINT `fk_rs_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=129 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=149 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -209,7 +244,23 @@ INSERT INTO `recipe_steps` VALUES
 (122,7,6,'Serve the pasta hot, garnished with any desired toppings.  Enjoy!'),
 (126,8,1,'In a large mixing bowl, add 1.5 cups of all-purpose flour.  Gradually stir in 1 cup of milk and 2 eggs, mixing until the ingredients are well combined.  Melt 3 tablespoons of butter and add it to the mixture, along with 1 tablespoon of white sugar, and a dash of vanilla extract.  Stir the ingredients together until the batter is smooth and free of lumps.  Finally, add the second cup of milk to the mixture and gently blend until just incorporated, being careful not to overmix.'),
 (127,8,2,'Place a cast iron crepe pan on the stove and set the heat to medium.  Allow it to preheat for about 5 minutes.  Lightly coat the surface of the pan with cooking spray to prevent the batter from sticking.'),
-(128,8,3,'With the heated and greased pan ready, pour a thin, even layer of crepe batter onto the pan using a ladle or measuring cup.  Immediately tilt the pan in a circular motion to spread the batter evenly over the surface.  Allow the crepe to look for approximately 30 to 60 seconds, or until the edges begin to lift and the bottom has small golden-brown spots.  Using a spatula, carefully flip the crepe and cook for another 30 seconds.  Remove the crepe from the pan, and repeat the process with the remaining batter, ensuring to reapply cooking spray between batches.');
+(128,8,3,'With the heated and greased pan ready, pour a thin, even layer of crepe batter onto the pan using a ladle or measuring cup.  Immediately tilt the pan in a circular motion to spread the batter evenly over the surface.  Allow the crepe to look for approximately 30 to 60 seconds, or until the edges begin to lift and the bottom has small golden-brown spots.  Using a spatula, carefully flip the crepe and cook for another 30 seconds.  Remove the crepe from the pan, and repeat the process with the remaining batter, ensuring to reapply cooking spray between batches.'),
+(129,9,1,'Heat a large skillet to medium and add in the ground beef and half the salt.'),
+(130,9,2,'Cook until the ground beef has been browned, then pour into the insert in your slow cooker.'),
+(131,9,3,'Add the onions and garlic.'),
+(132,9,4,'Sprinkle the smoked paprika, dried thyme, parsley, pepper, and remaining salt.'),
+(133,9,5,'Next, add in the diced tomatoes, tomato paste, and carrots.'),
+(134,9,6,'Add in the cabbage, Bay leaf, and chicken broth.'),
+(135,9,7,'Mix until well combined and cook on high for 3 1/2 hours (6-1/2 hours on low), adding in the frozen cauliflower during the last 1/2 hour.'),
+(136,9,8,'Remove and discard the bay leaf, add in some (optional) fresh parsley and serve.'),
+(141,10,1,'Whisk all ingredients, except pork chops, together in a small bowl.'),
+(142,10,2,'Place pork chops into a resealable food bag, followed by the marinade and squeeze as much air out of bag as possible before sealing it. Marinate for at least 2 hours or overnight.'),
+(143,10,3,'Place pork chops on preheated grill or in grill pan.'),
+(144,10,4,'Grill for 4-5 minutes on each side or until a thermometer inserted in the middle of the meat reaches 145 degrees Fahrenheit. Remove pork chops and allow to rest for at least 3 minutes before eating to allow the juices to redistribute.'),
+(145,11,1,'Start by browning the ground beef along with the onion and bell pepper. Drain any fat and then toss in garlic until fragrant.'),
+(146,11,2,'Pour in tomato sauce and diced tomatoes along with beef broth and Worcestershire sauce for some added depth of flavor.'),
+(147,11,3,'Add in the seasonings as well as dried macaroni noodles and let simmer until the noodles are cooked through.'),
+(148,11,4,'Finally stir in the cheddar cheese and dig in!');
 /*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -229,7 +280,7 @@ CREATE TABLE `recipes` (
   `notes` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`recipe_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -246,7 +297,10 @@ INSERT INTO `recipes` VALUES
 (5,'Classic Macaroni Salad',10.00,20,10,NULL,'2026-11-30 21:47:31'),
 (6,'Easy Crock Pot Roast Beef',4.00,NULL,NULL,NULL,'2026-12-05 06:02:42'),
 (7,'Taco Pasta',4.00,5,25,'Sounds interesting - yummy','2026-12-05 17:38:28'),
-(8,'Crepes',4.00,NULL,NULL,'Don\'t know how many servings it make or prep time and I\'m sure it\'s a few minutes per crepe for cooking.  Plus the \"title\" of this recipe is \"Melt in Your Mouth Crepes\" but I think that\'s sort of pointless to add the title.','2026-12-08 07:59:01');
+(8,'Crepes',4.00,NULL,NULL,'Don\'t know how many servings it make or prep time and I\'m sure it\'s a few minutes per crepe for cooking.  Plus the \"title\" of this recipe is \"Melt in Your Mouth Crepes\" but I think that\'s sort of pointless to add the title.','2026-12-08 07:59:01'),
+(9,'Slow Cooker Cabbage Rol Soup',8.00,10,220,NULL,'2026-12-09 00:08:48'),
+(10,'Pork Chop Marinade',4.00,10,NULL,NULL,'2026-12-09 00:19:56'),
+(11,'Easy Goulash Recipe',10.00,5,30,NULL,'2026-12-09 00:33:15');
 /*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
 UNLOCK TABLES;
 
