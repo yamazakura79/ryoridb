@@ -31,13 +31,13 @@ CREATE TABLE `recipe_ingredients` (
   `metric_qty` decimal(10,3) NOT NULL,
   `metric_display` varchar(16) NOT NULL,
   `unit_id` tinyint(3) unsigned DEFAULT NULL,
-  `prep_note` varchar(160) DEFAULT NULL,
+  `prep_note` varchar(500) DEFAULT NULL,
   PRIMARY KEY (`item_id`),
   KEY `fk_ri_recipe` (`recipe_id`),
   KEY `fk_ri_unit` (`unit_id`),
   CONSTRAINT `fk_ri_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_ri_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`unit_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=251 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=330 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -124,21 +124,6 @@ INSERT INTO `recipe_ingredients` VALUES
 (207,8,4,'Butter',42.564,'g',4,'melted'),
 (208,8,5,'White sugar',12.499,'g',4,NULL),
 (209,8,6,'Vanilla extract',1.000,'',NULL,'Dash'),
-(210,9,1,'Ground beef',907.185,'g',1,NULL),
-(211,9,2,'Cauliflower rice',283.495,'g',1,'frozen'),
-(212,9,3,'Tomatoes',793.787,'g',1,'diced'),
-(213,9,4,'carrot',1.000,'',NULL,'Medium, chopped'),
-(214,9,5,'Tomato paste',49.125,'g',4,NULL),
-(215,9,6,'Bay leaf',1.000,'',NULL,NULL),
-(216,9,7,'thyme',1.400,'g',3,'Dried'),
-(217,9,8,'Ground black pepper',1.125,'g',3,NULL),
-(218,9,9,'cabbage',1.000,'',NULL,'Head, small, chopped'),
-(219,9,10,'Yellow onion',0.500,'',NULL,'Diced ( would probably put the whole onion in, more the merrier (TS))'),
-(220,9,11,'Chicken broth',1419.529,'mL',2,NULL),
-(221,9,12,'garlic',4.000,'',NULL,'Cloves, minced (I probably won\'t add this to the recipe (TS))'),
-(222,9,13,'parsley',3.000,'g',4,'dried'),
-(223,9,14,'Smoked paprika',2.300,'g',3,'(Add more to taste (TS))'),
-(224,9,15,'salt',6.000,'g',3,NULL),
 (231,10,1,'Brown sugar',26.625,'g',4,NULL),
 (232,10,2,'Extra virgin olive oil',59.147,'mL',2,NULL),
 (233,10,3,'Soy sauce',59.147,'mL',2,'Add more to taste (TS)'),
@@ -158,7 +143,49 @@ INSERT INTO `recipe_ingredients` VALUES
 (247,11,11,'Italian seasoning',29.574,'mL',4,NULL),
 (248,11,12,'Bay leaves',3.000,'',NULL,NULL),
 (249,11,13,'Macaroni noodles',209.996,'g',2,'Uncooked'),
-(250,11,14,'Chedder cheese',112.995,'g',2,'Shredded (Ask Shredder for help with the shredding of the cheese (TS))');
+(250,11,14,'Chedder cheese',112.995,'g',2,'Shredded (Ask Shredder for help with the shredding of the cheese (TS))'),
+(251,9,1,'Ground beef',907.185,'g',1,NULL),
+(252,9,2,'Cauliflower rice',283.495,'g',1,'frozen'),
+(253,9,3,'Tomatoes',793.787,'g',1,'diced'),
+(254,9,4,'carrot',1.000,'',NULL,'Medium, chopped'),
+(255,9,5,'Tomato paste',49.125,'g',4,NULL),
+(256,9,6,'Bay leaf',1.000,'',NULL,NULL),
+(257,9,7,'thyme',1.400,'g',3,'Dried'),
+(258,9,8,'Ground black pepper',1.125,'g',3,NULL),
+(259,9,9,'cabbage',1.000,'',NULL,'Head, small, chopped'),
+(260,9,10,'Yellow onion',0.500,'',NULL,'Diced ( would probably put the whole onion in, more the merrier (TS))'),
+(261,9,11,'Chicken broth',1419.529,'mL',2,NULL),
+(262,9,12,'garlic',4.000,'',NULL,'Cloves, minced (I probably won\'t add this to the recipe (TS))'),
+(263,9,13,'parsley',3.000,'g',4,'dried'),
+(264,9,14,'Smoked paprika',2.300,'g',3,'(Add more to taste (TS))'),
+(265,9,15,'salt',6.000,'g',3,NULL),
+(282,14,1,'Ground beef',907.185,'g',1,NULL),
+(283,14,2,'Onion',0.500,'',NULL,'White, freshly diced (Might as well use the whole onion while you are at it, are you really going to save the rest of the onion? (TS))'),
+(284,14,3,'Taco seasoning',29.574,'mL',4,'It calls for 2 tbps or half a packet (Again, are you really going to save a half a packet of taco seasoning for later? And another thing, this supposed to be ENCHILADAS not TACOS, so use enchilada seasoning (TS))'),
+(285,14,4,'Red enchilada sauce',566.990,'g',1,'2 cans x 10 oz'),
+(286,14,5,'Corn tortillas',15.000,'',NULL,NULL),
+(287,14,6,'Chedder cheese',226.796,'g',1,'Shredded (Might as well have the resident sous-chef, Shredder to shred the cheese for you (TS))'),
+(302,15,1,'Olive oil',14.787,'mL',4,NULL),
+(303,15,2,'Onion',1.000,'',NULL,'White'),
+(304,15,3,'Garlic',3.000,'',NULL,'Cloves (I\'m not adding the garlic (TS))'),
+(305,15,4,'Ground beef',453.592,'g',1,NULL),
+(306,15,5,'Beef broth',709.765,'mL',2,NULL),
+(307,15,6,'Tomatoes',411.068,'g',1,'1 14.5 oz of diced tomatoes'),
+(308,15,7,'Tomato sauce',822.136,'g',1,'1 x 29 oz can'),
+(309,15,8,'Brown sugar',26.625,'g',4,NULL),
+(310,15,9,'Worcestershire sauce',14.787,'mL',4,'(Add more to taste (TS))'),
+(311,15,10,'basil',1.200,'g',3,'dried'),
+(312,15,11,'oregano',1.200,'g',3,'dried'),
+(313,15,12,'thyme',1.400,'g',3,'dried'),
+(314,15,13,'bay leaves',2.000,'',NULL,'(Michael Bay strikes again ! (TS))'),
+(315,15,14,'Elbow marcaroni',473.176,'mL',2,NULL),
+(323,16,1,'Ground beef',453.592,'g',1,NULL),
+(324,16,2,'Onion',0.500,'',NULL,'Half a white onion AGAIN. Are these recipe bloggers running an underground black market for leftover half-onions? Use the whole thing. (TS)'),
+(325,16,3,'Taco seasoning',44.360,'mL',4,'Calls for 3 tbsp of taco seasoning—literally the SECOND enchilada recipe trying to pass off taco seasoning as enchilada seasoning. Use enchilada seasoning. (TS)'),
+(326,16,4,'Water',59.147,'mL',2,NULL),
+(327,16,5,'Corn tortillas',10.000,'',NULL,NULL),
+(328,16,6,'Enchilada sauce',473.176,'mL',2,'Oh wow !  We\'re not using amount of cans as a  measurement.  Color me shocked.  (TS)'),
+(329,16,7,'Cheddar cheese',338.984,'g',2,'No Shredder jokes this recipe, he\'s resharping his blades on his uniform.  (TS)');
 /*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -177,7 +204,7 @@ CREATE TABLE `recipe_steps` (
   PRIMARY KEY (`step_id`),
   UNIQUE KEY `uq_recipe_step` (`recipe_id`,`step_number`),
   CONSTRAINT `fk_rs_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=149 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=200 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -245,14 +272,6 @@ INSERT INTO `recipe_steps` VALUES
 (126,8,1,'In a large mixing bowl, add 1.5 cups of all-purpose flour.  Gradually stir in 1 cup of milk and 2 eggs, mixing until the ingredients are well combined.  Melt 3 tablespoons of butter and add it to the mixture, along with 1 tablespoon of white sugar, and a dash of vanilla extract.  Stir the ingredients together until the batter is smooth and free of lumps.  Finally, add the second cup of milk to the mixture and gently blend until just incorporated, being careful not to overmix.'),
 (127,8,2,'Place a cast iron crepe pan on the stove and set the heat to medium.  Allow it to preheat for about 5 minutes.  Lightly coat the surface of the pan with cooking spray to prevent the batter from sticking.'),
 (128,8,3,'With the heated and greased pan ready, pour a thin, even layer of crepe batter onto the pan using a ladle or measuring cup.  Immediately tilt the pan in a circular motion to spread the batter evenly over the surface.  Allow the crepe to look for approximately 30 to 60 seconds, or until the edges begin to lift and the bottom has small golden-brown spots.  Using a spatula, carefully flip the crepe and cook for another 30 seconds.  Remove the crepe from the pan, and repeat the process with the remaining batter, ensuring to reapply cooking spray between batches.'),
-(129,9,1,'Heat a large skillet to medium and add in the ground beef and half the salt.'),
-(130,9,2,'Cook until the ground beef has been browned, then pour into the insert in your slow cooker.'),
-(131,9,3,'Add the onions and garlic.'),
-(132,9,4,'Sprinkle the smoked paprika, dried thyme, parsley, pepper, and remaining salt.'),
-(133,9,5,'Next, add in the diced tomatoes, tomato paste, and carrots.'),
-(134,9,6,'Add in the cabbage, Bay leaf, and chicken broth.'),
-(135,9,7,'Mix until well combined and cook on high for 3 1/2 hours (6-1/2 hours on low), adding in the frozen cauliflower during the last 1/2 hour.'),
-(136,9,8,'Remove and discard the bay leaf, add in some (optional) fresh parsley and serve.'),
 (141,10,1,'Whisk all ingredients, except pork chops, together in a small bowl.'),
 (142,10,2,'Place pork chops into a resealable food bag, followed by the marinade and squeeze as much air out of bag as possible before sealing it. Marinate for at least 2 hours or overnight.'),
 (143,10,3,'Place pork chops on preheated grill or in grill pan.'),
@@ -260,7 +279,33 @@ INSERT INTO `recipe_steps` VALUES
 (145,11,1,'Start by browning the ground beef along with the onion and bell pepper. Drain any fat and then toss in garlic until fragrant.'),
 (146,11,2,'Pour in tomato sauce and diced tomatoes along with beef broth and Worcestershire sauce for some added depth of flavor.'),
 (147,11,3,'Add in the seasonings as well as dried macaroni noodles and let simmer until the noodles are cooked through.'),
-(148,11,4,'Finally stir in the cheddar cheese and dig in!');
+(148,11,4,'Finally stir in the cheddar cheese and dig in!'),
+(149,9,1,'Heat a large skillet to medium and add in the ground beef and half the salt.'),
+(150,9,2,'Cook until the ground beef has been browned, then pour into the insert in your slow cooker.'),
+(151,9,3,'Add the onions and garlic.'),
+(152,9,4,'Sprinkle the smoked paprika, dried thyme, parsley, pepper, and remaining salt.'),
+(153,9,5,'Next, add in the diced tomatoes, tomato paste, and carrots.'),
+(154,9,6,'Add in the cabbage, Bay leaf, and chicken broth.'),
+(155,9,7,'Mix until well combined and cook on high for 3 1/2 hours (6-1/2 hours on low), adding in the frozen cauliflower during the last 1/2 hour.'),
+(156,9,8,'Remove and discard the bay leaf, add in some (optional) fresh parsley and serve.'),
+(171,14,1,'Preheat the oven to 350 degrees F. (I don\'t know what 350 degrees F is in real measurements (TS))'),
+(172,14,2,'Brown the ground beef with the diced onion and stir in the taco seasoning with salt and pepper. Brown in a large skillet over medium heat. Cook until the beef is browned and the onions are soft (approximately 5-6 minutes).'),
+(173,14,3,'Add Enchilada Sauce – Pour approximately ⅓ of a cup of the enchilada sauce in the bottom of a 9X13 baking dish. Then layer the tortillas on top of the enchilada sauce.  It’s ok to tear them in half so that they line the bottom of the pan.'),
+(174,14,4,'Then top with approximately half of the beef mixture, approximately ¾ cup of red enchilada sauce and ½ cup of the shredded cheese. Repeat these layers a 2nd time in the casserole pan.'),
+(175,14,5,'Then top with more corn tortillas, the remaining enchilada sauce and the remaining shredded cheese.'),
+(176,14,6,'Cover the pan with foil and bake for 20 to 30 minutes.  Uncover the pan and bake for an additional 5-10 minutes. Until cheese is melted.'),
+(177,14,7,'Let the casserole sit at room temperature for 5-10 minutes to sit.  Top with the fresh cilantro. Then cut, serve and enjoy with a side of beans and rice for a complete meal.'),
+(183,15,1,'In a large pot, heat oil over medium heat. Add onion and cook until soft and translucent, about 5 minutes. Add garlic and cook 1 minute more.'),
+(184,15,2,'Add ground beef and season with salt and pepper. Cook until no longer pink. Drain off excess fat, if needed.'),
+(185,15,3,'Stir in beef broth, diced tomatoes, tomato sauce, sugar, Worcestershire sauce, basil, oregano, thyme, and bay leaves.'),
+(186,15,4,'Bring to a boil, reduce to a simmer and let cook 10 minutes. Stir in macaroni and continue simmering until pasta is tender, about 10 minutes more.'),
+(187,15,5,'Adjust seasoning as needed and enjoy!'),
+(194,16,1,'Preheat oven to 375°F.'),
+(195,16,2,'In a large skillet over medium heat, brown the ground beef and onions until beef is no longer pink. Drain any excess fat and season beef with taco seasoning. Add 1/4 cup water and simmer until water has reduced completely. Remove from heat and set aside.'),
+(196,16,3,'Spread 1/2 cup of enchilada sauce in the bottom of a 9x13-inch baking dish.'),
+(197,16,4,'Place some of the ground beef and some of the cheddar in a straight line in the center of each tortilla and roll tightly.'),
+(198,16,5,'Place enchiladas seam side down in the baking dish. Pour enchilada sauce over the top, making sure that tortillas are completely covered. Sprinkle remaining cheese over the top.'),
+(199,16,6,'Bake until sauce is bubbly and cheese has melted, about 20 minutes. Serve with sour cream and cilantro and enjoy!');
 /*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -280,7 +325,7 @@ CREATE TABLE `recipes` (
   `notes` text DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`recipe_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -298,9 +343,12 @@ INSERT INTO `recipes` VALUES
 (6,'Easy Crock Pot Roast Beef',4.00,NULL,NULL,NULL,'2026-12-05 06:02:42'),
 (7,'Taco Pasta',4.00,5,25,'Sounds interesting - yummy','2026-12-05 17:38:28'),
 (8,'Crepes',4.00,NULL,NULL,'Don\'t know how many servings it make or prep time and I\'m sure it\'s a few minutes per crepe for cooking.  Plus the \"title\" of this recipe is \"Melt in Your Mouth Crepes\" but I think that\'s sort of pointless to add the title.','2026-12-08 07:59:01'),
-(9,'Slow Cooker Cabbage Rol Soup',8.00,10,220,NULL,'2026-12-09 00:08:48'),
+(9,'Slow Cooker Cabbage Roll Soup',8.00,10,220,NULL,'2026-12-09 00:08:48'),
 (10,'Pork Chop Marinade',4.00,10,NULL,NULL,'2026-12-09 00:19:56'),
-(11,'Easy Goulash Recipe',10.00,5,30,NULL,'2026-12-09 00:33:15');
+(11,'Easy Goulash Recipe',10.00,5,30,NULL,'2026-12-09 00:33:15'),
+(14,'Ground Beef Enchilada Casserole',8.00,10,35,NULL,'2026-12-09 23:46:52'),
+(15,'Beef Macaroni Soup',6.00,10,20,NULL,'2026-12-10 00:05:21'),
+(16,'Ground Beef Enchiladas',6.00,10,20,NULL,'2026-12-10 00:57:57');
 /*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
 UNLOCK TABLES;
 

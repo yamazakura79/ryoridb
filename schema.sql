@@ -31,7 +31,7 @@ CREATE TABLE `recipe_ingredients` (
   `metric_qty` decimal(10,3) NOT NULL,
   `metric_display` varchar(16) NOT NULL,
   `unit_id` tinyint(3) unsigned DEFAULT NULL,
-  `prep_note` varchar(160) DEFAULT NULL,
+  `prep_note` varchar(500) DEFAULT NULL,
   PRIMARY KEY (`item_id`),
   KEY `fk_ri_recipe` (`recipe_id`),
   KEY `fk_ri_unit` (`unit_id`),
