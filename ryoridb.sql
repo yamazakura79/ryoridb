@@ -37,7 +37,7 @@ CREATE TABLE `recipe_ingredients` (
   KEY `fk_ri_unit` (`unit_id`),
   CONSTRAINT `fk_ri_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_ri_unit` FOREIGN KEY (`unit_id`) REFERENCES `units` (`unit_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=332 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=343 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -186,8 +186,17 @@ INSERT INTO `recipe_ingredients` VALUES
 (327,16,5,'Corn tortillas',10.000,'',NULL,NULL),
 (328,16,6,'Enchilada sauce',473.176,'mL',2,'Oh wow !  We\'re not using amount of cans as a  measurement.  Color me shocked.  (TS)'),
 (329,16,7,'Cheddar cheese',338.984,'g',2,'No Shredder jokes this recipe, he\'s resharping his blades on his uniform.  (TS)'),
-(330,17,1,'Pastry',400.000,'g',NULL,'1 sheet (approx. 320–400g) all-butter puff pastry, thawed in the fridge until pliable'),
-(331,17,2,'Pork',500.000,'g',NULL,'(1.1 lb) higher-fat ground pork (80/20 works best so it stays juicy), plus 100g finely diced streaky bacon for depth');
+(332,17,1,'All-butter puff pastry',375.000,'g',NULL,'1 sheet (320–400 g range), kept chilled until assembly'),
+(333,17,2,'Ground pork',500.000,'g',NULL,'Higher-fat mince, kept cold'),
+(334,17,3,'Streaky bacon',100.000,'g',NULL,'Finely diced or minced'),
+(335,17,4,'White onion',1.000,'',NULL,'Small onion, finely grated or minced (cooled if sweated)'),
+(336,17,5,'Panko breadcrumbs',40.000,'g',NULL,'Or fine breadcrumbs (approx. 1/2 cup)'),
+(337,17,6,'Sage',1.000,'g',3,'Fresh, finely chopped'),
+(338,17,7,'Ground mace',2.464,'mL',3,'Or ground nutmeg'),
+(339,17,8,'Salt',6.000,'g',3,'Fine salt'),
+(340,17,9,'Black pepper',1.125,'g',3,'Freshly ground'),
+(341,17,10,'Worcestershire sauce',4.929,'mL',3,NULL),
+(342,17,11,'Large egg',1.000,'',NULL,'Beaten; about half mixed into filling for binding, remainder for egg wash');
 /*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -206,7 +215,7 @@ CREATE TABLE `recipe_steps` (
   PRIMARY KEY (`step_id`),
   UNIQUE KEY `uq_recipe_step` (`recipe_id`,`step_number`),
   CONSTRAINT `fk_rs_recipe` FOREIGN KEY (`recipe_id`) REFERENCES `recipes` (`recipe_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=205 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=210 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -308,11 +317,11 @@ INSERT INTO `recipe_steps` VALUES
 (197,16,4,'Place some of the ground beef and some of the cheddar in a straight line in the center of each tortilla and roll tightly.'),
 (198,16,5,'Place enchiladas seam side down in the baking dish. Pour enchilada sauce over the top, making sure that tortillas are completely covered. Sprinkle remaining cheese over the top.'),
 (199,16,6,'Bake until sauce is bubbly and cheese has melted, about 20 minutes. Serve with sour cream and cilantro and enjoy!'),
-(200,17,1,'Finely dice the streaky bacon and onion, then cook over medium-low heat until the bacon renders and the onion softens without browning. Transfer to a bowl and let cool completely.'),
-(201,17,2,'Add the ground pork, cooled bacon and onion, sage, mace/nutmeg, Worcestershire sauce, breadcrumbs, salt, pepper, and half of the beaten egg to the bowl. Mix just until combined—overworking makes the filling dense.'),
-(202,17,3,'Unroll the puff pastry onto a lightly floured surface and cut lengthwise into two long rectangles. Shape the pork filling into two even logs down the center of each strip, brush one long edge with beaten egg, fold the pastry over, and crimp the seam shut with a fork.'),
-(203,17,4,'Place the two long logs seam-side down on a parchment-lined baking tray, cut each into 4 rolls, score two diagonal vents on top of each piece, and brush generously with the remaining egg wash. Chill in the fridge for 20 minutes while preheating the oven to 200°C (400°F).'),
-(204,17,5,'Bake on the middle rack for 25–30 minutes until the puff pastry has risen into crisp, golden layers and the pork filling is cooked through (internal temperature 74°C / 165°F). Rest for 5 minutes before eating—the molten pork fat inside is lethal straight out of the oven.');
+(205,17,1,'Finely dice the streaky bacon and onion, then cook over medium-low heat until the bacon renders and the onion softens without browning. Transfer to a bowl and let cool completely.'),
+(206,17,2,'Add the ground pork, cooled bacon and onion, sage, mace/nutmeg, Worcestershire sauce, breadcrumbs, salt, pepper, and half of the beaten egg to the bowl. Mix just until combined—overworking makes the filling dense.'),
+(207,17,3,'Unroll the puff pastry onto a lightly floured surface and cut lengthwise into two long rectangles. Shape the pork filling into two even logs down the center of each strip, brush one long edge with beaten egg, fold the pastry over, and crimp the seam shut with a fork.'),
+(208,17,4,'Place the two long logs seam-side down on a parchment-lined baking tray, cut each into 4 rolls, score two diagonal vents on top of each piece, and brush generously with the remaining egg wash. Chill in the fridge for 20 minutes while preheating the oven to 200°C (400°F).'),
+(209,17,5,'Bake on the middle rack for 25–30 minutes until the puff pastry has risen into crisp, golden layers and the pork filling is cooked through (internal temperature 74°C / 165°F). Rest for 5 minutes before eating—the molten pork fat inside is lethal straight out of the oven.');
 /*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -356,7 +365,7 @@ INSERT INTO `recipes` VALUES
 (14,'Ground Beef Enchilada Casserole',8.00,10,35,NULL,'2026-12-09 23:46:52'),
 (15,'Beef Macaroni Soup',6.00,10,20,NULL,'2026-12-10 00:05:21'),
 (16,'Ground Beef Enchiladas',6.00,10,20,NULL,'2026-12-10 00:57:57'),
-(17,'Sausage rolls',8.00,NULL,30,NULL,'2026-12-10 14:05:16');
+(17,'British tearoom-style sausage roll',8.00,NULL,30,NULL,'2026-12-10 14:05:16');
 /*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
 UNLOCK TABLES;
 
