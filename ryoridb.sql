@@ -1,9 +1,9 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19  Distrib 10.11.14-MariaDB, for debian-linux-gnu (x86_64)
+-- MariaDB dump 10.20-12.3.4-MariaDB, for Linux (x86_64)
 --
 -- Host: 127.0.0.1    Database: ryoridb
 -- ------------------------------------------------------
--- Server version	10.11.14-MariaDB-0ubuntu0.24.04.1
+-- Server version	12.3.4-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -14,7 +14,7 @@
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
 
 --
 -- Table structure for table `recipe_ingredients`
@@ -44,6 +44,7 @@ CREATE TABLE `recipe_ingredients` (
 -- Dumping data for table `recipe_ingredients`
 --
 
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `recipe_ingredients` WRITE;
 /*!40000 ALTER TABLE `recipe_ingredients` DISABLE KEYS */;
 INSERT INTO `recipe_ingredients` VALUES
@@ -199,6 +200,8 @@ INSERT INTO `recipe_ingredients` VALUES
 (342,17,11,'Large egg',1.000,'',NULL,'Beaten; about half mixed into filling for binding, remainder for egg wash');
 /*!40000 ALTER TABLE `recipe_ingredients` ENABLE KEYS */;
 UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
 -- Table structure for table `recipe_steps`
@@ -222,6 +225,7 @@ CREATE TABLE `recipe_steps` (
 -- Dumping data for table `recipe_steps`
 --
 
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `recipe_steps` WRITE;
 /*!40000 ALTER TABLE `recipe_steps` DISABLE KEYS */;
 INSERT INTO `recipe_steps` VALUES
@@ -324,6 +328,8 @@ INSERT INTO `recipe_steps` VALUES
 (209,17,5,'Bake on the middle rack for 25–30 minutes until the puff pastry has risen into crisp, golden layers and the pork filling is cooked through (internal temperature 74°C / 165°F). Rest for 5 minutes before eating—the molten pork fat inside is lethal straight out of the oven.');
 /*!40000 ALTER TABLE `recipe_steps` ENABLE KEYS */;
 UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
 -- Table structure for table `recipes`
@@ -348,6 +354,7 @@ CREATE TABLE `recipes` (
 -- Dumping data for table `recipes`
 --
 
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `recipes` WRITE;
 /*!40000 ALTER TABLE `recipes` DISABLE KEYS */;
 INSERT INTO `recipes` VALUES
@@ -368,6 +375,8 @@ INSERT INTO `recipes` VALUES
 (17,'British tearoom-style sausage roll',8.00,NULL,30,NULL,'2026-12-10 14:05:16');
 /*!40000 ALTER TABLE `recipes` ENABLE KEYS */;
 UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
 -- Table structure for table `units`
@@ -391,6 +400,7 @@ CREATE TABLE `units` (
 -- Dumping data for table `units`
 --
 
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `units` WRITE;
 /*!40000 ALTER TABLE `units` DISABLE KEYS */;
 INSERT INTO `units` VALUES
@@ -401,6 +411,8 @@ INSERT INTO `units` VALUES
 (5,'cm_length','in',0.393701,0.250);
 /*!40000 ALTER TABLE `units` ENABLE KEYS */;
 UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 
 --
 -- Temporary table structure for view `v_recipe_ingredients_base`
@@ -411,20 +423,20 @@ DROP TABLE IF EXISTS `v_recipe_ingredients_base`;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `v_recipe_ingredients_base` AS SELECT
- 1 AS `item_id`,
-  1 AS `recipe_id`,
-  1 AS `recipe_title`,
-  1 AS `base_servings`,
-  1 AS `sort_order`,
-  1 AS `ingredient_name`,
-  1 AS `metric_qty`,
-  1 AS `metric_per_serving`,
-  1 AS `metric_display`,
-  1 AS `metric_code`,
-  1 AS `us_code`,
-  1 AS `to_us_factor`,
-  1 AS `round_increment`,
-  1 AS `prep_note` */;
+ NULL AS `item_id`,
+ NULL AS `recipe_id`,
+ NULL AS `recipe_title`,
+ NULL AS `base_servings`,
+ NULL AS `sort_order`,
+ NULL AS `ingredient_name`,
+ NULL AS `metric_qty`,
+ NULL AS `metric_per_serving`,
+ NULL AS `metric_display`,
+ NULL AS `metric_code`,
+ NULL AS `us_code`,
+ NULL AS `to_us_factor`,
+ NULL AS `round_increment`,
+ NULL AS `prep_note` */;
 SET character_set_client = @saved_cs_client;
 
 --
@@ -452,6 +464,6 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
 -- Dump completed
